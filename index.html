@@ -319,7 +319,7 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
     <div class="wrap">
       <div class="stats">
         <div class="stat"><strong>25</strong><span>conversions between images, PDF, Word, Excel and PowerPoint</span></div>
-        <div class="stat"><strong>13</strong><span>tools: compress, portal photo, crop, edit, merge and more</span></div>
+        <div class="stat"><strong>12</strong><span>tools: compress, portal photo, crop, edit, merge and more</span></div>
         <div class="stat"><strong>7</strong><span>file actions, always free</span></div>
       </div>
       <div class="chips" aria-label="File types">
@@ -367,8 +367,8 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
           <div class="text"><h3>Edit photos</h3><p>Exposure, contrast, colour, sharpness, vignette and filters, with a live preview. One edit can apply to a whole batch.</p></div>
         </article>
         <article class="tool">
-          <div class="art"><div class="meta"><div><span>Location</span><s>Removed</s></div><div><span>Camera</span><span>Pixel 8</span></div><div><span>Author</span><span>Asha</span></div></div></div>
-          <div class="text"><h3>Edit metadata</h3><p>See and change camera, date, author and location, or strip it all before you share. JPEGs are edited without losing quality.</p></div>
+          <div class="art"><div class="art-row"><div class="tagline"><div class="ph"></div><span class="mini">4000 × 3000</span></div><span class="arrow">→</span><div class="tagline"><div class="ph small"></div><span class="mini">1920 × 1440</span></div></div></div>
+          <div class="text"><h3>Resize, rotate and trim</h3><p>Halve a photo, fit it to 1920 px, rotate it or trim empty edges, for a whole batch of images at once.</p></div>
         </article>
         <article class="tool">
           <div class="art"><div class="art-row"><div class="doc pdf">PDF</div><span class="arrow">→</span><div class="doc word">DOCX<div class="grid"></div></div></div></div>
@@ -482,7 +482,7 @@ const WHEELS = {
   tools: { title: "Tools", key: "Ctrl", items: [
     ["Compress", "Compress to a size", "passport_photo-compressed.jpg", "48 KB"], ["Portal", "Passport photo, 3.5 × 4.5 cm", "passport_photo-passport.jpg", "46 KB"],
     ["Crop", "Crop to 4:5", "passport_photo-cropped.jpg", "2.9 MB"], ["Edit", "Brighten and sharpen", "passport_photo-edited.jpg", "4.0 MB"],
-    ["Metadata", "Remove the location", "passport_photo-edited.jpg", "4.1 MB"], ["Rotate", "Rotate right", "passport_photo-rotated.jpg", "4.2 MB"]] },
+    ["Trim", "Trim empty edges", "passport_photo-trimmed.jpg", "4.0 MB"], ["Rotate", "Rotate right", "passport_photo-rotated.jpg", "4.2 MB"]] },
   actions: { title: "Actions", key: "Alt", items: [
     ["Copy path", "Copy the file path", null, "Copied C:\\Users\\You\\Desktop\\passport_photo.jpg"], ["Copy name", "Copy the file name", null, "Copied passport_photo.jpg"],
     ["Copy to…", "Copy to another folder", null, "Copied to Documents"], ["Move to…", "Move to another folder", null, "Moved to Documents"],
@@ -581,7 +581,7 @@ document.querySelectorAll("svg[data-wheel]").forEach((svg) => {
         ["Portal", "Passport photo, 3.5 × 4.5 cm", () => out("-passport", "jpg", 46 * KB)],
         ["Crop", "Crop to 4:5", (f) => out("-cropped", ext, f.bytes * .7)],
         ["Edit", "Brighten and sharpen", (f) => out("-edited", ext, f.bytes * .97)],
-        ["Metadata", "Remove the location", (f) => out("-edited", ext, f.bytes * .99)],
+        ["Trim", "Trim empty edges", (f) => out("-trimmed", ext, f.bytes * .95)],
         ["Rotate", "Rotate right", (f) => out("-rotated", ext, f.bytes)],
       ];
     } else if (kind === "pdf" && cat === "convert") {
