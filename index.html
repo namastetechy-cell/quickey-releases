@@ -50,6 +50,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
@@ -240,6 +241,7 @@ svg.wheel { filter: drop-shadow(0 14px 24px rgba(40, 36, 110, .18)); overflow: v
 @media (max-width: 760px) { .promises { grid-template-columns: minmax(0, 1fr); } }
 .promises div { display: grid; gap: 4px; padding: 20px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--good); }
 .promises span { color: var(--muted); font-size: .95rem; }
+.other-price { justify-self: center; font-size: .88rem; color: var(--muted); }
 .india { margin-top: -6px; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); font-size: .95rem; }
 
 /* Pricing */
@@ -448,8 +450,8 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
     <div class="wrap">
       <div class="head center" style="text-align:center;justify-items:center"><h2>Free to start. Pay once.</h2></div>
       <div class="plans">
-        <article class="plan"><h3>Free</h3><div class="price"><span class="amount">$0</span><small>forever</small></div><ul><li>10 conversions a day</li><li>Every wheel and every tool</li><li>Unlimited file actions</li></ul><a class="btn btn-ghost" href="https://github.com/namastetechy-cell/quickey-releases/releases/latest/download/Quickey-win-Setup.exe" style="justify-content:center">Download free</a></article>
-        <article class="plan pro"><span class="tag">Launch price</span><h3>Quickey Pro</h3><div class="price"><span class="amount">$14</span><s>$19</s><small>one-time</small></div><p class="india">In India? <b>₹699</b> one-time, pay with UPI.</p><ul><li>Unlimited conversions</li><li>Use on 2 PCs</li><li>All version 1 updates</li><li>No subscription</li></ul><span class="btn btn-primary" aria-disabled="true" style="justify-content:center;opacity:.55;cursor:default">Pro checkout opens soon</span><small style="color:var(--muted);font-size:.85rem">Start free today; your settings carry over when you upgrade. Your license key arrives by email instantly.</small></article>
+        <article class="plan"><h3>Free</h3><div class="price"><span class="amount">$0</span><small>forever</small></div><ul><li>5 conversions a day</li><li>Every wheel and every tool</li><li>Unlimited file actions</li></ul><a class="btn btn-ghost" href="https://github.com/namastetechy-cell/quickey-releases/releases/latest/download/Quickey-win-Setup.exe" style="justify-content:center">Download free</a></article>
+        <article class="plan pro"><span class="tag">Launch price</span><h3>Quickey Pro</h3><div class="price" data-region="world"><span class="amount">$14</span><s>$19</s><small>one-time</small></div><div class="price" data-region="india" hidden><span class="amount">₹699</span><small>one-time, GST included</small></div><ul><li>Unlimited conversions</li><li>Use on 2 PCs</li><li>All version 1 updates</li><li>No subscription</li></ul><a class="btn btn-primary" data-region="world" href="https://checkout.dodopayments.com/buy/pdt_0Ntco7pCOsDaHhhmyr56X" target="_blank" rel="noopener" style="justify-content:center">Buy Quickey Pro · $14</a><a class="btn btn-primary" data-region="india" hidden href="https://checkout.dodopayments.com/buy/pdt_0NtcoiRCoMwP778upxzsK?country=IN&disableCountry=true" target="_blank" rel="noopener" style="justify-content:center">Pay ₹699 · UPI or card</a><a class="other-price" data-region="india" hidden href="https://checkout.dodopayments.com/buy/pdt_0Ntco7pCOsDaHhhmyr56X" target="_blank" rel="noopener">Paying from outside India? $14</a><small style="color:var(--muted);font-size:.85rem">Secure checkout by Dodo Payments. Your license key arrives by email instantly. 14-day refund.</small></article>
       </div>
     </div>
   </section>
@@ -783,6 +785,14 @@ document.querySelectorAll("svg[data-wheel]").forEach((svg) => {
 })();
 
 
+
+(function () {
+  let zone = "";
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  if (zone !== "Asia/Kolkata" && zone !== "Asia/Calcutta") return;
+  document.querySelectorAll('[data-region="world"]').forEach((el) => { el.hidden = true; });
+  document.querySelectorAll('[data-region="india"]').forEach((el) => { el.hidden = false; });
+})();
 </script>
 </body>
 </html>
